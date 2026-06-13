@@ -1,0 +1,319 @@
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ovoot Project Glossary Quiz</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .perspective { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col justify-between">
+
+    <div id="root" class="w-full max-w-4xl mx-auto p-4 md:p-6 flex-grow flex flex-col"></div>
+
+    <script type="text/babel">
+        // Curated dataset sampled directly from "Engineering terms glossary - Ovoot project.xlsx"
+        const glossaryData = [
+            { "EN": "gas storage tank", "MN": "хийн хадгалах сав", "CN": "储气罐" },
+            { "EN": "unit equipment", "MN": "нэгжийн тоног төхөөрөмж", "CN": "单元设备" },
+            { "EN": "cable tray specifications", "MN": "Кабелийн тавиурын үзүүлэлтүүд", "CN": "电缆桥架规格" },
+            { "EN": "cable entry", "MN": "кабелийн оролт", "CN": "电缆入口" },
+            { "EN": "fire detection system", "MN": "гал илрүүлэх систем", "CN": "火灾探测系统" },
+            { "EN": "load source", "MN": "ачааллын эх үүсвэр", "CN": "负载源" },
+            { "EN": "glycol load", "MN": "гликолын ачаалал", "CN": "乙二醇负荷" },
+            { "EN": "rvsp communication cable", "MN": "rvsp холбооны кабель", "CN": "RVSP 通信电缆" },
+            { "EN": "operating conditions ventilation", "MN": "Агааржуулалтын ажиллагааны нөхцөл", "CN": "运行条件通风" },
+            { "EN": "feed pump", "MN": "тэжээлийн насос", "CN": "进料泵" },
+            { "EN": "equipment power", "MN": "тоног төхөөрөмжийн хүч", "CN": "设备功率" },
+            { "EN": "pump system diagram", "MN": "насосны системийн диаграмм", "CN": "泵系统图" },
+            { "EN": "make water pump", "MN": "усны насос хийх", "CN": "制造水泵" },
+            { "EN": "10kv power distribution", "MN": "10кВ цахилгаан түгээлт", "CN": "10千伏配电" },
+            { "EN": "active power filter cabinet", "MN": "идэвхтэй цахилгаан шүүлтүүрийн шүүгээ", "CN": "有源电源滤波器柜" },
+            { "EN": "adjacent room temperature", "MN": "зэргэлдээ өрөөний температур", "CN": "相邻房间温度" },
+            { "EN": "alarm system and", "MN": "дохиоллын систем болон", "CN": "报警系统和" },
+            { "EN": "circulating water pump", "MN": "эргэлтийн усны насос", "CN": "循环水泵" },
+            { "EN": "distribution network", "MN": "түгээх сүлжээ", "CN": "配电网" },
+            { "EN": "emergency lighting cabinet", "MN": "ослын гэрэлтүүлгийн шүүгээ", "CN": "应急照明柜" },
+            { "EN": "exhaust fan control", "MN": "яндангийн сэнсний удирдлага", "CN": "排风机控制" },
+            { "EN": "frequency conversion cabinet", "MN": "давтамж хувиргах шүүгээ", "CN": "变频柜" },
+            { "EN": "high voltage switchgear", "MN": "өндөр хүчдэлийн хуваарилах байгууламж", "CN": "高压开关柜" },
+            { "EN": "illumination distribution box", "MN": "гэрэлтүүлгийн хуваарилах хайрцаг", "CN": "照明配电箱" },
+            { "EN": "instrument cables", "MN": "хэмжих хэрэгслийн кабель", "CN": "仪表电缆" },
+            { "EN": "lightning protection grounding", "MN": "аянга хамгаалалтын газардуулга", "CN": "防雷接地" },
+            { "EN": "low voltage switchgear", "MN": "бага хүчдэлийн хуваарилах байгууламж", "CN": "低压开关柜" },
+            { "EN": "main control room", "MN": "төв удирдлагын өрөө", "CN": "主控室" },
+            { "EN": "outdoor lighting distribution", "MN": "гадна гэрэлтүүлгийн хуваарилалт", "CN": "室外照明配电" },
+            { "EN": "power cables", "MN": "хүчний кабель", "CN": "电力电缆" },
+            { "EN": "process piping engineering", "MN": "технологийн дамжуулах хоолойн инженерчлэл", "CN": "工艺管道工程" },
+            { "EN": "sewage treatment equipment", "MN": "бохир ус цэвэрлэх байгууламж", "CN": "污水处理设备" },
+            { "EN": "substation unit", "MN": "дэд станцын нэгж", "CN": "变电站单元" },
+            { "EN": "thermal insulation structure", "MN": "дулаан тусгаарлагч бүтэц", "CN": "保温结构" },
+            { "EN": "transformer room", "MN": "трансформаторын өрөө", "CN": "变压器室" },
+            { "EN": "ventilation engineering", "MN": "агааржуулалтын инженерчлэл", "CN": "通风工程" },
+            { "EN": "waste water treatment", "MN": "бохир ус цэвэрлэх", "CN": "废水处理" },
+            { "EN": "water supply pipe", "MN": "усан хангамжийн хоолой", "CN": "给水管" },
+            { "EN": "welded steel pipe", "MN": "гагнасан ган хоолой", "CN": "焊接钢管" },
+            { "EN": "diesel generator set", "MN": "дизель генераторын багц", "CN": "柴油发电机组" }
+        ];
+
+        function App() {
+            const [mode, setMode] = React.useState('menu'); // menu, flashcard, quiz
+            const [quizLang, setQuizLang] = React.useState('MN'); // MN or CN
+            const [currentIndex, setCurrentIndex] = React.useState(0);
+            const [isFlipped, setIsFlipped] = React.useState(false);
+            
+            // Quiz State
+            const [quizQuestions, setQuizQuestions] = React.useState([]);
+            const [score, setScore] = React.useState(0);
+            const [quizAnswered, setQuizAnswered] = React.useState(false);
+            const [selectedAnswer, setSelectedAnswer] = React.useState(null);
+
+            // Setup Quiz
+            const startQuiz = (lang) => {
+                setQuizLang(lang);
+                // Shuffle data and create options
+                const shuffled = [...glossaryData].sort(() => 0.5 - Math.random());
+                const questions = shuffled.map((q) => {
+                    const wrongOptions = glossaryData
+                        .filter(item => item.EN !== q.EN)
+                        .sort(() => 0.5 - Math.random())
+                        .slice(0, 3)
+                        .map(item => item[lang]);
+                    const options = [...wrongOptions, q[lang]].sort(() => 0.5 - Math.random());
+                    return { ...q, options };
+                });
+                setQuizQuestions(questions);
+                setCurrentIndex(0);
+                setScore(0);
+                setQuizAnswered(false);
+                setSelectedAnswer(null);
+                setMode('quiz');
+            };
+
+            const startFlashcards = () => {
+                setCurrentIndex(0);
+                setIsFlipped(false);
+                setMode('flashcard');
+            };
+
+            const handleQuizAnswer = (option) => {
+                if (quizAnswered) return;
+                setSelectedAnswer(option);
+                setQuizAnswered(true);
+                if (option === quizQuestions[currentIndex][quizLang]) {
+                    setScore(score + 1);
+                }
+            };
+
+            const nextQuizQuestion = () => {
+                if (currentIndex < quizQuestions.length - 1) {
+                    setCurrentIndex(currentIndex + 1);
+                    setQuizAnswered(false);
+                    setSelectedAnswer(null);
+                } else {
+                    setMode('summary');
+                }
+            };
+
+            return (
+                <div class="flex-grow flex flex-col justify-center">
+                    {/* Header */}
+                    <header class="text-center py-6 mb-4 border-b border-slate-800">
+                        <h1 class="text-3xl md:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 tracking-tight">
+                            OVOOT PROJECT GLOSSARY
+                        </h1>
+                        <p class="text-slate-400 text-sm mt-1">Interactive Translation Learning Tool</p>
+                    </header>
+
+                    {/* Main Content Area */}
+                    <main class="flex-grow flex flex-col justify-center">
+                        {mode === 'menu' && (
+                            <div class="space-y-6 text-center max-w-md mx-auto w-full px-4">
+                                <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700 shadow-xl mb-4">
+                                    <i class="fa-solid fa-hard-hat text-5xl text-cyan-400 mb-4 block"></i>
+                                    <h2 class="text-xl font-bold text-slate-100 mb-2">Engineering Glossary Game</h2>
+                                    <p class="text-sm text-slate-400">Master the specialized technical terms compiled for the Ovoot Mining Infrastructure project.</p>
+                                </div>
+                                <div class="grid gap-3">
+                                    <button onClick={startFlashcards} class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-4 px-6 rounded-xl transition duration-200 transform hover:-translate-y-0.5 flex items-center justify-center gap-3 shadow-lg">
+                                        <i class="fa-solid fa-layer-group"></i> Study Flashcards
+                                    </button>
+                                    <button onClick={() => startQuiz('MN')} class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-6 rounded-xl transition duration-200 transform hover:-translate-y-0.5 flex items-center justify-center gap-3 shadow-lg">
+                                        <i class="fa-solid fa-language"></i> Quiz: English ➔ Mongolian
+                                    </button>
+                                    <button onClick={() => startQuiz('CN')} class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-4 px-6 rounded-xl transition duration-200 transform hover:-translate-y-0.5 flex items-center justify-center gap-3 shadow-lg">
+                                        <i class="fa-solid fa-language"></i> Quiz: English ➔ Chinese
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+
+                        {mode === 'flashcard' && (
+                            <div class="max-w-xl mx-auto w-full px-4 flex flex-col items-center">
+                                <div class="w-full flex justify-between text-sm text-slate-400 mb-2">
+                                    <button onClick={() => setMode('menu')} class="hover:text-slate-200"><i class="fa-solid fa-arrow-left"></i> Menu</button>
+                                    <span>{currentIndex + 1} / {glossaryData.length}</span>
+                                </div>
+
+                                {/* Flashcard Component */}
+                                <div onClick={() => setIsFlipped(!isFlipped)} class="w-full h-72 perspective cursor-pointer mb-6">
+                                    <div class={`w-full h-full duration-500 transform-style-3d relative ${isFlipped ? 'rotate-y-180' : ''}`}>
+                                        {/* Front Side */}
+                                        <div class="absolute inset-0 bg-slate-800 border-2 border-cyan-500/30 rounded-2xl p-6 flex flex-col justify-between items-center text-center backface-hidden shadow-2xl">
+                                            <span class="text-xs font-semibold bg-cyan-500/10 text-cyan-400 px-3 py-1 rounded-full uppercase tracking-wider">English (EN)</span>
+                                            <h3 class="text-2xl md:text-3xl font-bold px-2 tracking-wide text-slate-100">{glossaryData[currentIndex].EN}</h3>
+                                            <span class="text-xs text-slate-500 flex items-center gap-2 animate-pulse"><i class="fa-solid fa-arrows-rotate"></i> Click Card to Flip & Reveal</span>
+                                        </div>
+                                        {/* Back Side */}
+                                        <div class="absolute inset-0 bg-slate-800 border-2 border-emerald-500/30 rounded-2xl p-6 flex flex-col justify-between items-center text-center rotate-y-180 backface-hidden shadow-2xl">
+                                            <span class="text-xs font-semibold bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-full uppercase tracking-wider">Translations</span>
+                                            <div class="space-y-4 my-auto">
+                                                <div>
+                                                    <span class="text-xs text-slate-500 block">MONGOLIAN (MN)</span>
+                                                    <p class="text-xl md:text-2xl font-bold text-amber-400">{glossaryData[currentIndex].MN}</p>
+                                                </div>
+                                                <div class="border-t border-slate-700/50 pt-3">
+                                                    <span class="text-xs text-slate-500 block">CHINESE (CN)</span>
+                                                    <p class="text-xl md:text-2xl font-bold text-emerald-400">{glossaryData[currentIndex].CN}</p>
+                                                </div>
+                                            </div>
+                                            <span class="text-xs text-slate-500"><i class="fa-solid fa-arrows-rotate"></i> Click to flip back</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Controls */}
+                                <div class="flex gap-4 w-full">
+                                    <button 
+                                        disabled={currentIndex === 0}
+                                        onClick={() => { setCurrentIndex(currentIndex - 1); setIsFlipped(false); }}
+                                        class="flex-1 bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:cursor-not-allowed border border-slate-700 font-bold py-3 px-4 rounded-xl transition duration-150"
+                                    >
+                                        <i class="fa-solid fa-chevron-left mr-2"></i> Prev
+                                    </button>
+                                    <button 
+                                        onClick={() => { 
+                                            if (currentIndex < glossaryData.length - 1) {
+                                                setCurrentIndex(currentIndex + 1);
+                                                setIsFlipped(false);
+                                            } else {
+                                                setMode('menu');
+                                            }
+                                        }}
+                                        class="flex-1 bg-cyan-600 hover:bg-cyan-500 font-bold py-3 px-4 rounded-xl transition duration-150"
+                                    >
+                                        {currentIndex === glossaryData.length - 1 ? 'Finish' : 'Next'} <i class="fa-solid fa-chevron-right ml-2"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+
+                        {mode === 'quiz' && (
+                            <div class="max-w-xl mx-auto w-full px-4">
+                                <div class="w-full flex justify-between text-sm text-slate-400 mb-4">
+                                    <button onClick={() => setMode('menu')} class="hover:text-slate-200"><i class="fa-solid fa-arrow-left"></i> Quit</button>
+                                    <span class="font-mono bg-slate-800 px-3 py-1 rounded-full text-xs text-cyan-400">Score: {score} / {currentIndex + 1}</span>
+                                    <span>Q: {currentIndex + 1} / {quizQuestions.length}</span>
+                                </div>
+
+                                {/* Progress bar */}
+                                <div class="w-full bg-slate-800 rounded-full h-1.5 mb-6 overflow-hidden">
+                                    <div class="bg-cyan-500 h-1.5 transition-all duration-300" style={{ width: `${((currentIndex + 1) / quizQuestions.length) * 100}%` }}></div>
+                                </div>
+
+                                {/* Quiz Question Card */}
+                                <div class="bg-slate-800 border border-slate-700 p-6 md:p-8 rounded-2xl mb-6 shadow-xl">
+                                    <span class="text-xs text-slate-400 uppercase tracking-wide block mb-1">Translate this Term:</span>
+                                    <h3 class="text-2xl md:text-3xl font-bold text-slate-100">{quizQuestions[currentIndex].EN}</h3>
+                                </div>
+
+                                {/* Options */}
+                                <div class="grid gap-3 mb-6">
+                                    {quizQuestions[currentIndex].options.map((option, idx) => {
+                                        const isCorrect = option === quizQuestions[currentIndex][quizLang];
+                                        const isSelected = option === selectedAnswer;
+                                        let btnStyle = "bg-slate-800 border-slate-700 text-slate-200 hover:bg-slate-700 hover:border-slate-600";
+                                        
+                                        if (quizAnswered) {
+                                            if (isCorrect) {
+                                                btnStyle = "bg-emerald-950/80 border-emerald-500 text-emerald-300 ring-2 ring-emerald-500/20";
+                                            } else if (isSelected) {
+                                                btnStyle = "bg-rose-950/80 border-rose-500 text-rose-300 ring-2 ring-rose-500/20";
+                                            } else {
+                                                btnStyle = "bg-slate-800/40 border-slate-800 text-slate-600 opacity-60";
+                                            }
+                                        }
+
+                                        return (
+                                            <button 
+                                                key={idx}
+                                                disabled={quizAnswered}
+                                                onClick={() => handleQuizAnswer(option)}
+                                                class={`w-full text-left p-4 rounded-xl border text-base font-medium transition duration-150 flex items-center justify-between ${btnStyle}`}
+                                            >
+                                                <span>{option}</span>
+                                                {quizAnswered && isCorrect && <i class="fa-solid fa-circle-check text-emerald-400"></i>}
+                                                {quizAnswered && isSelected && !isCorrect && <i class="fa-solid fa-circle-xmark text-rose-400"></i>}
+                                            </button>
+                                        );
+                                    })}
+                                </div>
+
+                                {/* Next Action Button */}
+                                {quizAnswered && (
+                                    <button 
+                                        onClick={nextQuizQuestion}
+                                        class="w-full bg-cyan-600 hover:bg-cyan-500 font-bold py-3.5 px-4 rounded-xl transition duration-150 flex items-center justify-center gap-2 shadow-lg animate-fade-in"
+                                    >
+                                        {currentIndex === quizQuestions.length - 1 ? 'See Results' : 'Next Question'} <i class="fa-solid fa-arrow-right"></i>
+                                    </button>
+                                )}
+                            </div>
+                        )}
+
+                        {mode === 'summary' && (
+                            <div class="max-w-md mx-auto w-full px-4 text-center space-y-6">
+                                <div class="bg-slate-800 border border-slate-700 p-8 rounded-2xl shadow-2xl">
+                                    <i class="fa-solid fa-trophy text-6xl text-amber-400 mb-4 block"></i>
+                                    <h2 class="text-2xl font-bold mb-1">Quiz Completed!</h2>
+                                    <p class="text-slate-400 text-sm mb-6">Great job testing your technical vocabulary</p>
+                                    
+                                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700 max-w-xs mx-auto mb-2">
+                                        <span class="text-xs text-slate-500 block font-medium uppercase tracking-wider">Final Score</span>
+                                        <span class="text-4xl font-extrabold text-cyan-400">{score}</span>
+                                        <span class="text-slate-500 text-lg"> / {quizQuestions.length}</span>
+                                    </div>
+                                    <p class="text-sm font-semibold text-emerald-400 mt-2">
+                                        {Math.round((score/quizQuestions.length)*100)}% Accuracy
+                                    </p>
+                                </div>
+                                <button onClick={() => setMode('menu')} class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3.5 px-6 rounded-xl transition duration-200">
+                                    Return to Main Menu
+                                </button>
+                            </div>
+                        )}
+                    </main>
+
+                    {/* Footer */}
+                    <footer class="text-center py-4 border-t border-slate-800 text-xs text-slate-500 mt-6">
+                        Data populated using the verified <i>Engineering terms glossary - Ovoot project.xlsx</i>
+                    </footer>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
